@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FFFFFF;
+  --surface: #F5F5F5;
+  --accent: #C9A96E;
+  --text-primary: #1A1A1A;
+  --text-secondary: #666666;
+  --border: #E5E5E5;
+  
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-dm: 'DM Sans', sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Dark mode by default or when .dark is active */
+.dark, :root[class~="dark"] {
+  --background: #0D0D0D;
+  --surface: #111111;
+  --accent: #C9A96E;
+  --text-primary: #E8E8E8;
+  --text-secondary: #666666;
+  --border: #1A1A1A;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@theme {
+  --color-bg-primary: var(--background);
+  --color-surface: var(--surface);
+  --color-gold: var(--accent);
+  --color-text-main: var(--text-primary);
+  --color-text-muted: var(--text-secondary);
+  --color-border-custom: var(--border);
+
+  --font-playfair: var(--font-playfair);
+  --font-dm: var(--font-dm);
+}
+
+@utility rtl {
+  direction: rtl;
+}
+
+@utility ltr {
+  direction: ltr;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--background);
+  color: var(--text-primary);
+  font-family: var(--font-dm);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }

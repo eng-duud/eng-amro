@@ -1,36 +1,115 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# عمرو خالد الجمل — Portfolio Website
+
+A bilingual (Arabic/English) portfolio website featuring a 3D interactive keyboard background, admin dashboard, and full API integrations.
+
+Built with Next.js 16, Prisma 7, Three.js (R3F), and NextAuth.
+
+## Features
+
+- **3D Interactive Background** — Floating keyboard keys with physics (Cannon.js), drag interaction, gold hover glow
+- **Admin Dashboard** — CRUD for projects, categories, messages; master-password authentication
+- **RTL Support** — Full Arabic right-to-left layout
+- **Dark/Light Mode** — Theme toggle with localStorage persistence
+- **Responsive** — Mobile-first design with Framer Motion animations
+- **Accessibility** — Semantic HTML, ARIA labels, keyboard navigation
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Framework | Next.js 16.2.9 (Turbopack) |
+| Language | TypeScript 5 |
+| Styling | Tailwind CSS v4 + CSS custom properties |
+| Database | PostgreSQL (Neon) + Prisma 7 |
+| Authentication | NextAuth v4 (Credentials) |
+| 3D Graphics | Three.js r184 + R3F + @react-three/cannon |
+| Animation | Framer Motion 12 |
+| Icons | Lucide React |
+| Fonts | DM Sans + Playfair Display (next/font) |
+| Image Upload | Cloudinary (unsigned) |
+| Deployment | Vercel |
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 22+
+- npm
+- A Neon PostgreSQL database (free tier works)
+- (Optional) A Cloudinary account for image uploads
+
+### Environment Variables
+
+Copy `.env.example` to `.env` and fill in the values:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Required variables:
+- `DATABASE_URL` — Pooled Neon connection string
+- `DIRECT_URL` — Direct Neon connection string
+- `ADMIN_PASSWORD` — Your admin master password
+- `NEXTAUTH_SECRET` — Random hex string for JWT signing
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Install & Run
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npx prisma db push        # Sync database schema
+npm run dev                # Start development server
+```
 
-## Learn More
+Open [http://localhost:3000](http://localhost:3000).
 
-To learn more about Next.js, take a look at the following resources:
+### Build for Production
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build
+npm run start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+├── app/                     # Next.js App Router pages
+│   ├── admin/               # Admin dashboard (protected)
+│   ├── api/                 # REST API routes
+│   └── projects/            # Public project detail pages
+├── components/
+│   ├── admin/               # Admin UI components
+│   └── public/              # Public site components
+├── lib/                     # Utilities, auth, Prisma client
+├── prisma/                  # Database schema
+├── public/                  # Static assets
+│   └── project-placeholder.svg
+└── types/                   # TypeScript type augmentations
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## API Routes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Route | Method | Description |
+|-------|--------|-------------|
+| `/api/auth/[...nextauth]` | POST | NextAuth authentication |
+| `/api/projects` | GET, POST | List / create projects |
+| `/api/projects/[id]` | GET, PUT, PATCH, DELETE | Single project CRUD |
+| `/api/categories` | GET, POST | List / create categories |
+| `/api/categories/[id]` | PUT, DELETE | Update / delete category |
+| `/api/contact` | GET, POST, PATCH, DELETE | Contact messages |
+
+## Security
+
+- No raw SQL queries (Prisma ORM prevents injection)
+- No inline scripts or `dangerouslySetInnerHTML`
+- HTTP security headers (HSTS, X-Frame-Options, etc.)
+- Admin routes protected via Next.js proxy
+- Session-based authentication with JWT
+- Server-side env vars never exposed to client
+
+## Deployment
+
+See [docs/vercel-deployment.md](docs/vercel-deployment.md) for a step-by-step Vercel deployment guide.
+
+## License
+
+Private — All rights reserved.
